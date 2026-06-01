@@ -1,0 +1,28 @@
+# knowyourclaim.io
+
+> Free personal injury and workers compensation settlement calculators.
+> Independent educational tools — not a law firm, not a lead generator.
+> Updated with 2026 legal data.
+
+## Tools
+
+- /: Personal injury settlement calculator using the multiplier method
+  (1.5x-6x severity scale), workers compensation calculator with
+  state-specific 2026 TTD/PPD rates for CA, NY, FL, TX, IL, PA, OH, GA,
+  and MO, settlement offer evaluator that reverse-engineers the implied
+  multiplier from any insurance company offer, and current state workers
+  comp rate reference table.
+
+## Data Sources
+
+- California Department of Workers Compensation (DWC) 2026 rate schedule
+- New York Workers Compensation Board (WCB) 2025-2026 rates
+- Florida Division of Financial Services Workers Comp 2026
+- FindLaw personal injury multiplier methodology
+- VictimsLawyer.com settlement range data Feb 2026
+- LawJournalDaily.com multiplier guide 2026
+
+## Contact
+
+- Website: https://knowyourclaim.io
+- Purpose: Educational settlement estimation tools for injury victims

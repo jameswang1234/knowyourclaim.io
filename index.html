@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Injury Settlement Calculator (2026) — KnowYourClaim</title>
+<meta name="description" content="Free personal injury settlement calculator using the same multiplier method insurance adjusters use. Workers comp calculator included. Know what your case is worth before you accept any offer.">
+<link rel="canonical" href="https://knowyourclaim.io/">
+<meta property="og:title" content="Personal Injury Settlement Calculator 2026 — KnowYourClaim">
+<meta property="og:description" content="Calculate your personal injury settlement value using the multiplier method. Workers comp calculator and offer evaluator also included. Free, no signup.">
+<meta property="og:type" content="website">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"KnowYourClaim","url":"https://knowyourclaim.io","description":"Free personal injury and workers compensation settlement calculators. Educational tools updated with 2026 legal data."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is a personal injury settlement calculated?","acceptedAnswer":{"@type":"Answer","text":"Personal injury settlements are typically calculated using the Multiplier Method: (Medical Bills + Future Medical Costs) × Multiplier + Lost Wages + Property Damage. The multiplier ranges from 1.5x for minor soft-tissue injuries up to 5x or more for severe or catastrophic injuries. Insurance adjusters use proprietary software like Colossus that applies this same formula. Understanding the formula lets you evaluate whether an offer is fair before you sign."}},
+{"@type":"Question","name":"What is a fair pain and suffering multiplier?","acceptedAnswer":{"@type":"Answer","text":"Multipliers range from 1.5x to 5x depending on injury severity. Minor injuries like whiplash or sprains that heal within months typically receive a 1.5–2x multiplier. Moderate injuries requiring surgery or causing lasting effects receive 2.5–3x. Serious injuries with permanent partial disability receive 3–4x. Severe injuries like traumatic brain injury, spinal damage, or disfigurement receive 4–5x. Catastrophic injuries resulting in paralysis can exceed 5x."}},
+{"@type":"Question","name":"How is workers compensation calculated?","acceptedAnswer":{"@type":"Answer","text":"Workers compensation temporary disability (TTD) benefits are typically calculated as two-thirds (66.67%) of your average weekly wage before the injury, subject to state-specific minimums and maximums. In California for 2026, TTD pays between $264.61 and $1,764.11 per week. In New York for 2025–2026, the range is $325 to $1,222.42 per week. Permanent disability settlement values depend on your disability rating percentage, the number of weeks your state assigns to your injured body part, and your weekly wage rate."}},
+{"@type":"Question","name":"Should I accept the first settlement offer from an insurance company?","acceptedAnswer":{"@type":"Answer","text":"In most cases, no. Insurance companies are trained to make early, low offers to claimants who are unfamiliar with how settlements are calculated. Research consistently shows that represented claimants receive settlements 30–100% higher than unrepresented claimants. A first offer that equals only your medical bills with no pain and suffering component is almost always a lowball offer. Use the multiplier method to calculate your full value before responding."}},
+{"@type":"Question","name":"What is the difference between a personal injury claim and workers compensation?","acceptedAnswer":{"@type":"Answer","text":"Personal injury claims are filed against a third party (like an at-fault driver) and can include pain and suffering damages. Workers compensation is a no-fault system for workplace injuries — you receive medical care and wage replacement from your employer's insurer, but in most states you cannot recover pain and suffering damages from your employer. However, if a third party caused your workplace injury (e.g., a defective machine), you may be able to file both a workers comp claim and a personal injury lawsuit."}}
+]}]}
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8f3ec;
+  --bg2:#f0ebe2;
+  --white:#fff;
+  --ink:#1f1c18;
+  --text:#3a3630;
+  --muted:#857d72;
+  --light:#b5aa9c;
+  --rule:#ddd7cd;
+  --rule2:#ccc5b9;
+  --teal:#1a5c55;
+  --teal2:#22756d;
+  --teal-bg:#eaf2f1;
+  --amber:#b8721c;
+  --amber-bg:#fdf4e7;
+  --red:#a33030;
+  --red-bg:#fceaea;
+  --serif:'Lora',Georgia,serif;
+  --sans:'Source Sans 3','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',Consolas,monospace;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;min-height:100vh}
+
+/* ── NAV ── */
+.nav{background:var(--white);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nav-inner{max-width:820px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:54px;gap:16px}
+.logo{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em;flex-shrink:0}
+.logo em{font-style:italic;font-weight:400;color:var(--teal)}
+.nav-tabs{display:flex;gap:2px;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{background:none;border:none;border-bottom:2px solid transparent;padding:8px 14px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .15s;font-family:var(--sans);letter-spacing:.01em}
+.nav-tab:hover{color:var(--ink)}
+.nav-tab.on{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* ── WRAPPER ── */
+.page{max-width:820px;margin:0 auto;padding:0 24px}
+
+/* ── HERO ── */
+.hero{padding:44px 0 36px;border-bottom:2px solid var(--ink)}
+.hero-tag{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;display:block}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,4.5vw,38px);font-weight:700;color:var(--ink);line-height:1.2;letter-spacing:-.02em;margin-bottom:12px}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--teal)}
+.hero p{font-size:15px;color:var(--muted);max-width:540px;line-height:1.65}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{background:var(--teal-bg);color:var(--teal);font-size:12px;padding:5px 14px;border-radius:2px;font-weight:600;font-family:var(--mono);cursor:pointer;transition:all .15s;border:1px solid transparent;text-decoration:none}
+.pill:hover{background:var(--teal);color:var(--white);border-color:var(--teal)}
+.hero-source{font-size:11px;color:var(--light);font-family:var(--mono);margin-top:14px}
+
+/* ── PANEL ── */
+.panel{display:none;padding:36px 0 52px;border-bottom:1px solid var(--rule);animation:fadeUp .28s ease}
+.panel.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.tool-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.tool-h{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+.tool-desc{font-size:14px;color:var(--muted);max-width:500px;line-height:1.6;margin-bottom:28px}
+
+/* ── FORM ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px 20px}
+@media(max-width:560px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:13px;font-weight:600;color:var(--ink)}
+.f label em{font-weight:300;color:var(--muted);font-style:normal;font-size:12px}
+.f input,.f select{
+  width:100%;padding:10px 13px;border:1.5px solid var(--rule);border-radius:3px;
+  background:var(--white);font-family:var(--mono);font-size:14px;color:var(--ink);
+  outline:none;transition:border-color .15s;-moz-appearance:textfield;appearance:textfield
+}
+.f input::-webkit-outer-spin-button,.f input::-webkit-inner-spin-button{-webkit-appearance:none}
+.f input:focus,.f select:focus{border-color:var(--teal)}
+.f select{-webkit-appearance:none;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='none' stroke='%23857d72' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+
+/* severity chips */
+.sev-chips{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.sev-chip{
+  display:flex;align-items:flex-start;gap:12px;padding:11px 14px;border:1.5px solid var(--rule);
+  border-radius:3px;cursor:pointer;transition:all .15s;background:var(--white)
+}
+.sev-chip:hover{border-color:var(--teal)}
+.sev-chip.on{border-color:var(--teal);background:var(--teal-bg)}
+.sev-chip .sc-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--rule);margin-top:2px;flex-shrink:0;transition:all .15s}
+.sev-chip.on .sc-dot{background:var(--teal);border-color:var(--teal)}
+.sev-chip .sc-body{}
+.sev-chip .sc-name{font-size:13px;font-weight:600;color:var(--ink)}
+.sev-chip .sc-desc{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}
+.sev-chip .sc-mult{font-family:var(--mono);font-size:11px;color:var(--teal);font-weight:500;float:right;margin-top:2px}
+
+.sep{border:none;border-top:1px solid var(--rule);margin:24px 0}
+
+.go{
+  display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--white);
+  border:none;padding:13px 32px;font-size:14px;font-weight:600;font-family:var(--sans);
+  cursor:pointer;border-radius:3px;transition:background .15s;margin-top:4px;letter-spacing:.01em
+}
+.go:hover{background:var(--teal2)}
+.go svg{width:14px;height:14px}
+
+/* ── RESULT ── */
+.result{display:none;margin-top:28px;animation:fadeUp .3s ease}
+.result.on{display:block}
+
+/* range display */
+.range-bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-bottom:20px}
+.rb-cell{background:var(--white);padding:18px 20px;text-align:center}
+.rb-cell .rbc-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-family:var(--mono);margin-bottom:4px}
+.rb-cell .rbc-val{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink)}
+.rb-cell.mid{background:var(--teal-bg)}
+.rb-cell.mid .rbc-val{color:var(--teal)}
+.rb-cell .rbc-sub{font-size:11px;color:var(--light);margin-top:3px;font-family:var(--mono)}
+
+/* breakdown */
+.breakdown{border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-bottom:20px}
+.bk-row{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rule2);font-size:13px}
+.bk-row:last-child{border-bottom:none}
+.bk-row .bk-l{color:var(--muted)}
+.bk-row .bk-v{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:500}
+.bk-row.total{background:var(--bg2)}.bk-row.total .bk-l{font-weight:600;color:var(--ink)}.bk-row.total .bk-v{color:var(--teal);font-size:15px}
+
+/* verdict */
+.verdict{padding:16px 20px;border-radius:3px;font-size:14px;line-height:1.65;margin-bottom:16px;border-left:3px solid}
+.verdict.green{background:var(--teal-bg);border-color:var(--teal);color:#1a453f}
+.verdict.amber{background:var(--amber-bg);border-color:var(--amber);color:#6b4010}
+.verdict.red{background:var(--red-bg);border-color:var(--red);color:#6b1515}
+.verdict strong{font-weight:700}
+.verdict a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* offer meter */
+.offer-meter{margin:16px 0}
+.om-track{height:8px;background:var(--rule);border-radius:4px;position:relative;overflow:visible}
+.om-bar{height:100%;border-radius:4px;transition:width .6s ease}
+.om-marker{position:absolute;top:-4px;width:2px;height:16px;background:var(--ink)}
+.om-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--light);font-family:var(--mono);margin-top:6px}
+
+/* attorney CTA */
+.attorney-cta{background:var(--ink);color:var(--white);padding:20px 24px;border-radius:3px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;flex-wrap:wrap}
+.ac-text .ac-head{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--white);margin-bottom:3px}
+.ac-text .ac-sub{font-size:13px;color:rgba(255,255,255,.6);line-height:1.5}
+.ac-btn{background:var(--teal);color:var(--white);padding:10px 22px;font-size:13px;font-weight:600;border-radius:3px;text-decoration:none;white-space:nowrap;transition:background .15s;font-family:var(--sans)}
+.ac-btn:hover{background:var(--teal2)}
+.ac-disclaimer{font-size:11px;color:rgba(255,255,255,.4);margin-top:8px;width:100%;line-height:1.5}
+
+/* ── REFERENCE TABLE ── */
+.ref-table{width:100%;border-collapse:collapse;font-size:13px;margin:16px 0}
+.ref-table th{text-align:left;padding:9px 14px;background:var(--ink);color:var(--white);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-family:var(--sans)}
+.ref-table td{padding:9px 14px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--text);vertical-align:top}
+.ref-table tr:nth-child(even) td{background:var(--bg2)}
+.ref-table .hl{color:var(--teal);font-weight:500}
+.ref-source{font-size:11px;color:var(--light);font-family:var(--mono);margin-top:6px;line-height:1.5}
+
+/* ── CONTENT ── */
+.prose h2{font-family:var(--serif);font-size:20px;color:var(--ink);margin:28px 0 10px;font-weight:700;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.prose h3{font-family:var(--serif);font-size:16px;color:var(--ink);margin:20px 0 6px;font-weight:600}
+.prose p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:12px}
+.prose strong{color:var(--ink)}
+
+/* ── FAQ ── */
+.faq-section{padding:44px 0;border-top:1px solid var(--rule)}
+.faq-h{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);margin-bottom:24px}
+.faq-item{border-bottom:1px solid var(--rule);padding:14px 0}
+.faq-q{font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:16px;line-height:1.4}
+.faq-q::after{content:'+';font-family:var(--mono);font-size:16px;color:var(--teal);flex-shrink:0;margin-top:1px}
+.faq-q.open::after{content:'−'}
+.faq-a{font-size:13px;color:var(--muted);line-height:1.75;display:none;padding-top:10px}
+.faq-a.open{display:block}
+.faq-a strong{color:var(--ink)}
+
+/* ── DISCLAIMER ── */
+.disclaimer{background:var(--bg2);border:1px solid var(--rule);padding:14px 18px;font-size:12px;color:var(--muted);line-height:1.6;margin-top:24px;border-radius:3px}
+.disclaimer strong{color:var(--ink)}
+
+/* ── FOOTER ── */
+/* ── ADS ── */
+.ad-slot{overflow:hidden;text-align:center;line-height:0}
+.ad-slot ins[data-ad-status="filled"]{margin:24px 0}
+.ad-slot ins[data-ad-status="unfilled"]{display:none!important}
+.ad-slot:empty{display:none}
+
+footer{border-top:2px solid var(--ink);padding:36px 0;text-align:center}
+.footer-inner{max-width:820px;margin:0 auto;padding:0 24px}
+.footer-logo{font-family:var(--serif);font-size:20px;color:var(--teal);font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+footer p{font-size:12px;color:var(--muted);line-height:1.7;max-width:580px;margin:0 auto 6px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5731211989505838"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">Know<em>YourClaim</em></a>
+    <div class="nav-tabs">
+      <button class="nav-tab on" onclick="nav(0,this)">Personal Injury</button>
+      <button class="nav-tab" onclick="nav(1,this)">Workers' Comp</button>
+      <button class="nav-tab" onclick="nav(2,this)">Offer Evaluator</button>
+      <button class="nav-tab" onclick="nav(3,this)">State Rates</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <header class="hero">
+    <span class="hero-tag">Free • Educational • No Signup</span>
+    <h1>Know what your injury<br>claim is <em>actually</em> worth.</h1>
+    <p>Insurance adjusters use a specific formula to calculate what they'll offer you. We built a tool that uses the same formula — so you can walk into any negotiation knowing your number.</p>
+    <div class="hero-pills">
+      <a class="pill" onclick="nav(0,document.querySelectorAll('.nav-tab')[0])">Multiplier Method</a>
+      <a class="pill" onclick="nav(1,document.querySelectorAll('.nav-tab')[1])">Workers Comp by State</a>
+      <a class="pill" onclick="nav(2,document.querySelectorAll('.nav-tab')[2])">Offer Evaluator</a>
+      <a class="pill" onclick="nav(3,document.querySelectorAll('.nav-tab')[3])">2026 Data</a>
+    </div>
+    <div class="hero-source">Sources: FindLaw, CA DWC 2026, NY WCB 2025–26, InjuredAtWorkHelp.org, VictimsLawyer.com</div>
+  </header>
+
+  <!-- Ad: after hero -->
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5731211989505838" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       PANEL 1 — PERSONAL INJURY
+  ════════════════════════════════════════ -->
+  <section class="panel on" id="p0">
+    <div class="tool-kicker">Calculator 01</div>
+    <h2 class="tool-h">Personal Injury Settlement Calculator</h2>
+    <p class="tool-desc">Uses the Multiplier Method — the same formula insurance adjusters use internally. Enter your damages and injury severity to see a fair settlement range.</p>
+
+    <div class="grid-2">
+      <div class="f">
+        <label>Medical bills to date <em>(ambulance, ER, surgery, therapy)</em></label>
+        <input type="number" id="pi-med" value="15000" min="0" step="100">
+      </div>
+      <div class="f">
+        <label>Expected future medical costs <em>(ongoing treatment)</em></label>
+        <input type="number" id="pi-futmed" value="5000" min="0" step="100">
+      </div>
+      <div class="f">
+        <label>Lost wages to date <em>(time missed from work)</em></label>
+        <input type="number" id="pi-wages" value="8000" min="0" step="100">
+      </div>
+      <div class="f">
+        <label>Future lost earnings <em>(if injury affects work capacity)</em></label>
+        <input type="number" id="pi-futwage" value="0" min="0" step="100">
+      </div>
+      <div class="f">
+        <label>Property damage <em>(vehicle, belongings, etc.)</em></label>
+        <input type="number" id="pi-prop" value="4000" min="0" step="100">
+      </div>
+      <div class="f">
+        <label>Your fault percentage <em>(0% = not at fault)</em></label>
+        <input type="number" id="pi-fault" value="0" min="0" max="99" step="5">
+      </div>
+    </div>
+
+    <div style="margin-top:22px">
+      <div class="f">
+        <label>Injury severity <em>— determines the pain & suffering multiplier</em></label>
+        <div class="sev-chips" id="pi-sev">
+          <div class="sev-chip" data-m="1.5" onclick="setSev(this)">
+            <div class="sc-dot"></div>
+            <div class="sc-body">
+              <div class="sc-name">Minor</div>
+              <div class="sc-desc">Soft tissue, whiplash, sprains, bruising — heal within 2–3 months, no surgery</div>
+            </div>
+            <div class="sc-mult">1.5×</div>
+          </div>
+          <div class="sev-chip" data-m="2.5" onclick="setSev(this)">
+            <div class="sc-dot"></div>
+            <div class="sc-body">
+              <div class="sc-name">Moderate</div>
+              <div class="sc-desc">Broken bones, torn ligaments, concussion — required treatment, 3–12 months recovery</div>
+            </div>
+            <div class="sc-mult">2.5×</div>
+          </div>
+          <div class="sev-chip on" data-m="3.5" onclick="setSev(this)">
+            <div class="sc-dot"></div>
+            <div class="sc-body">
+              <div class="sc-name">Serious</div>
+              <div class="sc-desc">Surgery required, partial permanent disability, significant lifestyle impact</div>
+            </div>
+            <div class="sc-mult">3.5×</div>
+          </div>
+          <div class="sev-chip" data-m="4.5" onclick="setSev(this)">
+            <div class="sc-dot"></div>
+            <div class="sc-body">
+              <div class="sc-name">Severe</div>
+              <div class="sc-desc">TBI, spinal injury, disfigurement, permanent disability affecting daily life</div>
+            </div>
+            <div class="sc-mult">4.5×</div>
+          </div>
+          <div class="sev-chip" data-m="6.0" onclick="setSev(this)">
+            <div class="sc-dot"></div>
+            <div class="sc-body">
+              <div class="sc-name">Catastrophic</div>
+              <div class="sc-desc">Paralysis, loss of limb, permanent total disability, severe brain damage</div>
+            </div>
+            <div class="sc-mult">6.0×</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sep">
+    <button class="go" onclick="calcPI()">
+      Calculate Settlement Value
+      <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="result" id="pi-result">
+      <div class="range-bar">
+        <div class="rb-cell">
+          <div class="rbc-label">Low estimate</div>
+          <div class="rbc-val" id="pi-lo">—</div>
+          <div class="rbc-sub">Insurer's likely first offer</div>
+        </div>
+        <div class="rb-cell mid">
+          <div class="rbc-label">Fair value</div>
+          <div class="rbc-val" id="pi-mid">—</div>
+          <div class="rbc-sub">Middle of fair range</div>
+        </div>
+        <div class="rb-cell">
+          <div class="rbc-label">High estimate</div>
+          <div class="rbc-val" id="pi-hi">—</div>
+          <div class="rbc-sub">Attorney negotiation target</div>
+        </div>
+      </div>
+
+      <div class="breakdown" id="pi-bk"></div>
+      <div class="verdict" id="pi-verd"></div>
+      <div class="attorney-cta">
+        <div class="ac-text">
+          <div class="ac-head">Get a free case review from a licensed attorney.</div>
+          <div class="ac-sub">Represented claimants receive 30–100% more than unrepresented ones on average. Most personal injury attorneys work on contingency — no fee unless you win.</div>
+        </div>
+        <a href="#" class="ac-btn">Free Consultation →</a><!-- Replace # with affiliate link -->
+        <div class="ac-disclaimer">Not legal advice. This is an educational estimate. Consult a licensed attorney for your specific case.</div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top:36px">
+      <h2>How the Multiplier Method Works</h2>
+      <p>The formula insurance adjusters use internally is straightforward: <strong>Total Settlement = (Medical Bills + Future Medical Costs) × Multiplier + Lost Wages + Future Earnings + Property Damage</strong>, minus any reduction for your percentage of fault.</p>
+      <p>The multiplier is the most important number — and the most negotiated. Insurance companies want to apply a low multiplier; your attorney argues for a higher one based on the documented impact on your life. <strong>The severity rating you choose above determines where your case falls on the 1.5× to 6× scale.</strong></p>
+      <p>Insurance software like Colossus assigns multipliers automatically based on injury codes, treatment duration, and documentation quality. Understanding this is critical: a well-documented case with consistent medical records, a clear gap analysis, and evidence of lifestyle impact will always receive a higher multiplier than a poorly documented one.</p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PANEL 2 — WORKERS COMP
+  ════════════════════════════════════════ -->
+  <section class="panel" id="p1">
+    <div class="tool-kicker">Calculator 02</div>
+    <h2 class="tool-h">Workers' Compensation Calculator</h2>
+    <p class="tool-desc">Workers comp pays two-thirds of your pre-injury wage, subject to state caps. Enter your details to estimate weekly benefits and total settlement value.</p>
+
+    <div class="grid-2">
+      <div class="f">
+        <label>Your state</label>
+        <select id="wc-state">
+          <option value="CA">California</option>
+          <option value="NY">New York</option>
+          <option value="FL">Florida</option>
+          <option value="TX">Texas</option>
+          <option value="IL">Illinois</option>
+          <option value="PA">Pennsylvania</option>
+          <option value="OH">Ohio</option>
+          <option value="GA">Georgia</option>
+          <option value="MO">Missouri</option>
+          <option value="GEN" selected>Other / General estimate</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Your gross weekly wage <em>(before tax)</em></label>
+        <input type="number" id="wc-wage" value="1200" min="0" step="50">
+      </div>
+      <div class="f">
+        <label>Disability type</label>
+        <select id="wc-dtype">
+          <option value="TTD">Temporary Total Disability (TTD)</option>
+          <option value="TPD">Temporary Partial Disability (TPD)</option>
+          <option value="PPD" selected>Permanent Partial Disability (PPD)</option>
+          <option value="PTD">Permanent Total Disability (PTD)</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Expected weeks unable to work <em>(for TTD/TPD)</em></label>
+        <input type="number" id="wc-weeks" value="12" min="1" max="104">
+      </div>
+      <div class="f">
+        <label>Permanent disability rating <em>% (for PPD/PTD)</em></label>
+        <input type="number" id="wc-rating" value="15" min="1" max="100">
+      </div>
+      <div class="f">
+        <label>Injured body part <em>(for PPD — affects weeks assigned)</em></label>
+        <select id="wc-part">
+          <option value="400">Back / Spine (400 weeks max)</option>
+          <option value="312">Shoulder (312 weeks max)</option>
+          <option value="288">Hip (288 weeks max)</option>
+          <option value="232">Knee (232 weeks max)</option>
+          <option value="200">Elbow / Forearm (200 weeks max)</option>
+          <option value="160">Ankle / Foot (160 weeks max)</option>
+          <option value="130">Wrist / Hand (130 weeks max)</option>
+          <option value="60">Finger (60 weeks max)</option>
+          <option value="350">Head / Brain (350 weeks max)</option>
+          <option value="260">Neck (260 weeks max)</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="sep">
+    <button class="go" onclick="calcWC()">Calculate My Benefits →</button>
+
+    <div class="result" id="wc-result">
+      <div class="range-bar">
+        <div class="rb-cell">
+          <div class="rbc-label">Weekly Benefit</div>
+          <div class="rbc-val" id="wc-weekly">—</div>
+          <div class="rbc-sub">2/3 of wage, state-capped</div>
+        </div>
+        <div class="rb-cell mid">
+          <div class="rbc-label">Est. Total Value</div>
+          <div class="rbc-val" id="wc-total">—</div>
+          <div class="rbc-sub">Base settlement estimate</div>
+        </div>
+        <div class="rb-cell">
+          <div class="rbc-label">With Future Medical</div>
+          <div class="rbc-val" id="wc-withmed">—</div>
+          <div class="rbc-sub">C&R settlement range</div>
+        </div>
+      </div>
+      <div class="breakdown" id="wc-bk"></div>
+      <div class="verdict" id="wc-verd"></div>
+      <div class="attorney-cta">
+        <div class="ac-text">
+          <div class="ac-head">Workers comp claims are routinely undervalued.</div>
+          <div class="ac-sub">Insurers often lowball permanent disability ratings. An attorney review is free and typically results in 30–50% higher settlements.</div>
+        </div>
+        <a href="#" class="ac-btn">Free Workers Comp Review →</a>
+        <div class="ac-disclaimer">Educational estimate only. State workers comp laws are complex — consult a licensed attorney for your specific situation.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PANEL 3 — OFFER EVALUATOR
+  ════════════════════════════════════════ -->
+  <section class="panel" id="p2">
+    <div class="tool-kicker">Calculator 03</div>
+    <h2 class="tool-h">Is My Settlement Offer Fair?</h2>
+    <p class="tool-desc">Insurance companies make early offers hoping you don't know what your case is worth. Enter your damages and their offer — we'll tell you what multiplier they're using and whether it's fair.</p>
+
+    <div class="grid-2">
+      <div class="f">
+        <label>Your total medical bills</label>
+        <input type="number" id="oe-med" value="20000" min="0" step="100">
+      </div>
+      <div class="f">
+        <label>Future medical costs estimated</label>
+        <input type="number" id="oe-futmed" value="8000" min="0" step="100">
+      </div>
+      <div class="f">
+        <label>Lost wages (total)</label>
+        <input type="number" id="oe-wages" value="10000" min="0" step="100">
+      </div>
+      <div class="f">
+        <label>Property damage</label>
+        <input type="number" id="oe-prop" value="5000" min="0" step="100">
+      </div>
+      <div class="f full">
+        <label>The settlement offer you received</label>
+        <input type="number" id="oe-offer" value="60000" min="0" step="1000">
+      </div>
+    </div>
+
+    <hr class="sep">
+    <button class="go" onclick="calcOffer()">Evaluate This Offer →</button>
+
+    <div class="result" id="oe-result">
+      <div class="range-bar">
+        <div class="rb-cell">
+          <div class="rbc-label">Their offer</div>
+          <div class="rbc-val" id="oe-their">—</div>
+          <div class="rbc-sub">What they proposed</div>
+        </div>
+        <div class="rb-cell mid">
+          <div class="rbc-label">Fair value</div>
+          <div class="rbc-val" id="oe-fair">—</div>
+          <div class="rbc-sub">Using 2.5–3.5× multiplier</div>
+        </div>
+        <div class="rb-cell">
+          <div class="rbc-label">Implied multiplier</div>
+          <div class="rbc-val" id="oe-mult">—</div>
+          <div class="rbc-sub">What they think your case is worth</div>
+        </div>
+      </div>
+
+      <div style="margin:16px 0">
+        <div class="offer-meter">
+          <div class="om-track">
+            <div class="om-bar" id="oe-meter"></div>
+            <div class="om-marker" id="oe-marker" style="left:60%"></div>
+          </div>
+          <div class="om-labels"><span>Lowball</span><span>← Fair range →</span><span>Full value</span></div>
+        </div>
+      </div>
+
+      <div class="breakdown" id="oe-bk"></div>
+      <div class="verdict" id="oe-verd"></div>
+      <div class="attorney-cta">
+        <div class="ac-text">
+          <div class="ac-head">Don't negotiate against yourself.</div>
+          <div class="ac-sub">A free attorney consultation costs nothing. Most personal injury attorneys are paid only if they win — typically 33% of the settlement, which on a higher settlement often means more money for you even after fees.</div>
+        </div>
+        <a href="#" class="ac-btn">Get a Second Opinion →</a>
+        <div class="ac-disclaimer">Not legal advice. Replace this CTA with your affiliate link (e.g. LegalMatch, Martindale, Nolo, JustAnswer Legal).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PANEL 4 — STATE RATES REFERENCE
+  ════════════════════════════════════════ -->
+  <section class="panel" id="p3">
+    <div class="tool-kicker">Reference Data</div>
+    <h2 class="tool-h">Workers' Comp Rates by State (2026)</h2>
+    <p class="tool-desc">State-verified TTD rates, wage caps, and key rules. Updated January 2026.</p>
+
+    <table class="ref-table">
+      <thead><tr><th>State</th><th>TTD Rate</th><th>Weekly Min</th><th>Weekly Max</th><th>Max Weeks</th><th>Key Rule</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">California</td><td>66.67% AWW</td><td>$264.61</td><td>$1,764.11</td><td>104 (TTD)</td><td>PD rated by DWC schedule; 2026 SAWW $1,789</td></tr>
+        <tr><td class="hl">New York</td><td>66.67% AWW</td><td>$325.00</td><td>$1,222.42</td><td>Varies by injury</td><td>Schedule loss of use awards separate from TTD</td></tr>
+        <tr><td class="hl">Florida</td><td>66.67% AWW</td><td>None</td><td>$1,197/wk (2026)</td><td>104</td><td>Permanent impairment rating required for PPD</td></tr>
+        <tr><td class="hl">Texas</td><td>70% AWW</td><td>None</td><td>$1,066/wk</td><td>104</td><td>Employers can opt out; strong employer network</td></tr>
+        <tr><td class="hl">Illinois</td><td>66.67% AWW</td><td>None</td><td>$1,897.29/wk</td><td>Varies</td><td>Wages include overtime; one of highest max benefits</td></tr>
+        <tr><td class="hl">Pennsylvania</td><td>66.67% AWW</td><td>$441.26</td><td>$1,325.00</td><td>Unlimited (PTD)</td><td>Impairment rating evaluation (IRE) at 104 weeks</td></tr>
+        <tr><td class="hl">Ohio</td><td>72% AWW (first 12 wks)</td><td>None</td><td>$1,231/wk</td><td>200 (LPD)</td><td>State fund; occupational disease included</td></tr>
+        <tr><td class="hl">Georgia</td><td>66.67% AWW</td><td>$50</td><td>$675/wk</td><td>400 (PTD)</td><td>Schedule of body part awards; low max cap</td></tr>
+        <tr><td class="hl">Missouri</td><td>66.67% AWW</td><td>None</td><td>$670.92/wk (PPD)</td><td>400 (whole body)</td><td>PPD formula: Statutory weeks × rating % × rate</td></tr>
+        <tr><td>General</td><td>66.67% AWW</td><td>Varies</td><td>Varies</td><td>Varies</td><td>Two-thirds rule applies in nearly all states</td></tr>
+      </tbody>
+    </table>
+    <div class="ref-source">Sources: CA DWC News Release 2025-116 (Nov 21, 2025) · NY WCB Rate Schedule 2025–26 · FL DFS Workers Comp 2026 · NASI Workers Compensation Benefits Report 2026 · State labor department official rate schedules</div>
+
+    <div style="margin-top:36px">
+      <table class="ref-table">
+        <thead><tr><th>Injury Severity</th><th>Multiplier Range</th><th>Typical Settlement Range</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Minor</td><td class="hl">1.5× – 2×</td><td>$5,000 – $30,000</td><td>Whiplash, minor sprains, bruising</td></tr>
+          <tr><td>Moderate</td><td class="hl">2× – 3×</td><td>$30,000 – $80,000</td><td>Broken bones, torn ligaments, concussion</td></tr>
+          <tr><td>Serious</td><td class="hl">3× – 4×</td><td>$80,000 – $250,000</td><td>Surgery required, partial permanent disability</td></tr>
+          <tr><td>Severe</td><td class="hl">4× – 5×</td><td>$250,000 – $1,000,000</td><td>TBI, spinal injury, disfigurement</td></tr>
+          <tr><td>Catastrophic</td><td class="hl">5× – 7×+</td><td>$1,000,000+</td><td>Paralysis, loss of limb, permanent total disability</td></tr>
+        </tbody>
+      </table>
+      <div class="ref-source">Source: VictimsLawyer.com Feb 2026 · FindLaw.com Personal Injury Multiplier Guide · LawJournalDaily.com Feb 2026 · Based on insurance industry Colossus methodology</div>
+    </div>
+
+    <div class="prose" style="margin-top:28px">
+      <h2>Why Workers Comp Is Different From Personal Injury</h2>
+      <p>Personal injury lawsuits are filed against a <strong>third party</strong> — the at-fault driver, a property owner, a product manufacturer. You can recover pain and suffering, punitive damages, and full economic losses.</p>
+      <p>Workers' compensation is a <strong>no-fault</strong> system between you and your employer's insurer. The trade-off: you don't need to prove fault, but you generally can't sue for pain and suffering. Benefits are limited to medical care, wage replacement, and permanent disability ratings.</p>
+      <p>However, <strong>if a third party caused or contributed to your workplace injury</strong> — a contractor, a defective piece of equipment, a driver who hit you on the job — you may be entitled to file both a workers comp claim and a personal injury lawsuit simultaneously.</p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       FAQ
+  ════════════════════════════════════════ -->
+  <!-- Ad: before FAQ -->
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5731211989505838" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <div class="faq-section">
+    <h2 class="faq-h">Common questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-q open" onclick="faq(this)">How is a personal injury settlement calculated?</div>
+      <div class="faq-a open">Personal injury settlements use the <strong>Multiplier Method</strong>: total economic damages (medical bills + future medical + lost wages) multiplied by a factor of 1.5× to 6× depending on injury severity, plus property damage. Insurance software like Colossus applies this same formula. <strong>The multiplier is the most negotiated element</strong> — documentation quality, treatment consistency, and legal representation all influence which multiplier is applied.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">What multiplier should I expect for my injury?</div>
+      <div class="faq-a">Minor soft-tissue injuries typically receive <strong>1.5× to 2×</strong>. Injuries requiring surgery or causing lasting effects receive <strong>2.5× to 3×</strong>. Serious injuries with permanent impact receive <strong>3× to 4×</strong>. Severe injuries like TBI or spinal damage receive <strong>4× to 5×</strong>. Catastrophic injuries can exceed <strong>5× to 7×</strong>. These are starting points — represented claimants consistently achieve higher multipliers than unrepresented ones.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">How is workers comp calculated?</div>
+      <div class="faq-a">Workers comp temporary disability benefits are <strong>two-thirds (66.67%) of your average weekly wage</strong> before the injury, capped by state minimums and maximums. In California for 2026: $264.61 minimum to $1,764.11 maximum per week. In New York: $325 to $1,222.42 per week. Permanent disability settlements depend on your disability rating percentage, your state's schedule of body part values, and your weekly wage rate.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">Should I accept the first settlement offer?</div>
+      <div class="faq-a">Almost never. Insurance adjusters are trained to make early offers to claimants who don't know the formula. <strong>Research consistently shows represented claimants receive 30–100% more</strong> than unrepresented ones. A first offer that covers only medical bills with no pain and suffering multiplier applied is a lowball offer by definition. Use our Offer Evaluator to check what multiplier their number implies.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">What is the difference between workers comp and personal injury?</div>
+      <div class="faq-a">Personal injury lawsuits are filed against a third party (e.g., at-fault driver) and <strong>can include pain and suffering damages</strong>. Workers compensation is a no-fault employer system — you receive medical care and wage replacement, but <strong>cannot recover pain and suffering from your employer</strong> in most states. However, if a third party contributed to your workplace injury (defective equipment, contractor negligence), you may be able to file both simultaneously.</div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Legal Disclaimer:</strong> KnowYourClaim provides educational estimates only. These calculators are not legal advice, are not a substitute for consultation with a licensed attorney, and do not constitute a guarantee of any settlement amount. Personal injury and workers compensation settlements depend on facts specific to each case, applicable state law, jury considerations, and many other factors not captured in a formula. Always consult a licensed personal injury attorney in your jurisdiction before making any decisions about your claim. Most personal injury attorneys offer free initial consultations.
+  </div>
+
+</div><!-- end .page -->
+
+<!-- Ad: before footer -->
+<div class="ad-slot" style="max-width:820px;margin:0 auto;padding:0 24px">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5731211989505838" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Know<em style="font-style:italic;font-weight:400;color:var(--teal)">YourClaim</em></div>
+    <p>Free educational tools for injury claimants. Not a law firm. Not legal advice.</p>
+    <p>Data sources: CA DWC, NY WCB, FindLaw, VictimsLawyer.com, LawJournalDaily. Updated January 2026.</p>
+    <p style="margin-top:10px"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/disclosure">Disclosure</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    <p style="margin-top:8px;font-size:11px;color:var(--light)">© 2026 KnowYourClaim · Built for injury victims, not insurers.</p>
+  </div>
+</footer>
+
+<script>
+/* ═══ HELPERS ═══ */
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fmtK=n=>n>=1000000?'$'+(n/1000000).toFixed(1)+'M':n>=1000?'$'+Math.round(n/1000)+'K':'$'+Math.round(n);
+
+/* ═══ NAV ═══ */
+function nav(i,el){
+  document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('on',i===j));
+  document.querySelectorAll('.nav-tab').forEach((t,j)=>t.classList.toggle('on',i===j));
+  document.getElementById('p'+i).scrollIntoView({behavior:'smooth',block:'start'});
+}
+function faq(el){el.classList.toggle('open');el.nextElementSibling.classList.toggle('open')}
+
+/* ═══ SEVERITY ═══ */
+let piMult=3.5;
+function setSev(el){
+  document.querySelectorAll('.sev-chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  piMult=parseFloat(el.dataset.m);
+}
+
+/* ═══ TOOL 1: PERSONAL INJURY ═══ */
+function calcPI(){
+  const med   = +$('pi-med').value||0;
+  const futMed= +$('pi-futmed').value||0;
+  const wages = +$('pi-wages').value||0;
+  const futWage=+$('pi-futwage').value||0;
+  const prop  = +$('pi-prop').value||0;
+  const fault = Math.min(+$('pi-fault').value||0, 99)/100;
+
+  const econDmg = med + futMed;
+  const painSuf = econDmg * piMult;
+  const gross   = painSuf + wages + futWage + prop;
+  const net     = gross * (1 - fault);
+
+  // Range: low = 1.0x multiplier (insurer), mid = selected, high = 1.4× selected
+  const loMultiplier = Math.max(piMult - 1.0, 1.0);
+  const hiMultiplier = piMult * 1.35;
+  const lo  = ((econDmg * loMultiplier) + wages + futWage + prop) * (1-fault);
+  const mid = net;
+  const hi  = ((econDmg * hiMultiplier) + wages + futWage + prop) * (1-fault);
+
+  $('pi-lo').textContent  = fmtK(lo);
+  $('pi-mid').textContent = fmtK(mid);
+  $('pi-hi').textContent  = fmtK(hi);
+
+  $('pi-bk').innerHTML=`
+    <div class="bk-row"><span class="bk-l">Medical bills (past)</span><span class="bk-v">${fmt(med)}</span></div>
+    <div class="bk-row"><span class="bk-l">Future medical costs</span><span class="bk-v">${fmt(futMed)}</span></div>
+    <div class="bk-row"><span class="bk-l">Total economic damages</span><span class="bk-v">${fmt(econDmg)}</span></div>
+    <div class="bk-row"><span class="bk-l">Pain & suffering (${piMult}× multiplier)</span><span class="bk-v">${fmt(painSuf)}</span></div>
+    <div class="bk-row"><span class="bk-l">Lost wages</span><span class="bk-v">${fmt(wages)}</span></div>
+    ${futWage>0?`<div class="bk-row"><span class="bk-l">Future lost earnings</span><span class="bk-v">${fmt(futWage)}</span></div>`:''}
+    <div class="bk-row"><span class="bk-l">Property damage</span><span class="bk-v">${fmt(prop)}</span></div>
+    ${fault>0?`<div class="bk-row"><span class="bk-l">Fault reduction (${(fault*100).toFixed(0)}%)</span><span class="bk-v" style="color:var(--red)">−${fmt(gross*fault)}</span></div>`:''}
+    <div class="bk-row total"><span class="bk-l">Estimated fair settlement</span><span class="bk-v">${fmt(mid)}</span></div>`;
+
+  const v=$('pi-verd');
+  if(mid>200000){
+    v.className='verdict green';
+    v.innerHTML=`<strong>This is a significant claim.</strong> At ${fmt(mid)}, your case warrants serious attention and likely requires legal representation to achieve full value. Most attorneys in this range work on a 33% contingency — meaning you pay nothing unless you win.`;
+  } else if(mid>50000){
+    v.className='verdict green';
+    v.innerHTML=`<strong>Solid claim value.</strong> At ${fmt(mid)}, this is meaningful compensation. Document everything carefully — medical records, income loss, photos, and a pain journal will all support a higher multiplier.`;
+  } else {
+    v.className='verdict amber';
+    v.innerHTML=`<strong>Moderate claim value.</strong> At ${fmt(mid)}, your claim may be handled without an attorney, but a free consultation is always worthwhile — especially if an insurer has already made a lowball offer.`;
+  }
+
+  $('pi-result').classList.add('on');
+  $('pi-result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ═══ TOOL 2: WORKERS COMP ═══ */
+const STATE_DATA={
+  CA:{min:264.61, max:1764.11, rate:0.6667, name:'California'},
+  NY:{min:325.00, max:1222.42, rate:0.6667, name:'New York'},
+  FL:{min:0,      max:1197.00, rate:0.6667, name:'Florida'},
+  TX:{min:0,      max:1066.00, rate:0.70,   name:'Texas'},
+  IL:{min:0,      max:1897.29, rate:0.6667, name:'Illinois'},
+  PA:{min:441.26, max:1325.00, rate:0.6667, name:'Pennsylvania'},
+  OH:{min:0,      max:1231.00, rate:0.72,   name:'Ohio'},
+  GA:{min:50,     max:675.00,  rate:0.6667, name:'Georgia'},
+  MO:{min:0,      max:670.92,  rate:0.6667, name:'Missouri'},
+  GEN:{min:0,     max:1200.00, rate:0.6667, name:'General'}
+};
+
+function calcWC(){
+  const state   = $('wc-state').value;
+  const wage    = +$('wc-wage').value||0;
+  const dtype   = $('wc-dtype').value;
+  const weeks   = +$('wc-weeks').value||12;
+  const rating  = Math.min(+$('wc-rating').value||15, 100)/100;
+  const partWks = parseInt($('wc-part').value)||400;
+  const sd      = STATE_DATA[state];
+
+  // Calc raw benefit
+  let rawBenefit = wage * sd.rate;
+  let weekly = Math.max(sd.min, Math.min(sd.max, rawBenefit));
+
+  let totalBase=0, wksUsed=0, calcDesc='';
+  if(dtype==='TTD'){
+    wksUsed = Math.min(weeks, 104);
+    totalBase = weekly * wksUsed;
+    calcDesc=`${wksUsed} weeks TTD at ${fmt(weekly)}/wk`;
+  } else if(dtype==='TPD'){
+    const tpdRate = weekly * 0.6; // rough 60% of full rate for partial
+    totalBase = tpdRate * Math.min(weeks,200);
+    weekly = tpdRate;
+    calcDesc=`${Math.min(weeks,200)} weeks TPD (est. 60% of full rate)`;
+  } else if(dtype==='PPD'){
+    wksUsed = partWks * rating;
+    totalBase = weekly * wksUsed;
+    calcDesc=`${partWks} body-part weeks × ${(rating*100).toFixed(0)}% rating × ${fmt(weekly)}/wk`;
+  } else { // PTD
+    const lifeYears = 30;
+    totalBase = weekly * 52 * lifeYears;
+    calcDesc=`Est. lifetime benefit (${lifeYears} yrs × 52 wks × ${fmt(weekly)}/wk)`;
+  }
+
+  // Future medical estimate: roughly 40-60% on top for C&R
+  const withMed = totalBase * 1.5;
+
+  $('wc-weekly').textContent   = fmt(weekly)+'/wk';
+  $('wc-total').textContent    = fmtK(totalBase);
+  $('wc-withmed').textContent  = fmtK(withMed);
+
+  const capNote = rawBenefit > sd.max ? ` (capped from ${fmt(rawBenefit)})` : rawBenefit < sd.min && sd.min>0 ? ` (minimum applied)` : '';
+
+  $('wc-bk').innerHTML=`
+    <div class="bk-row"><span class="bk-l">Pre-injury weekly wage</span><span class="bk-v">${fmt(wage)}</span></div>
+    <div class="bk-row"><span class="bk-l">Benefit rate (${(sd.rate*100).toFixed(0)}% of wage)</span><span class="bk-v">${fmt(rawBenefit)}/wk</span></div>
+    <div class="bk-row"><span class="bk-l">${sd.name} weekly benefit${capNote}</span><span class="bk-v" style="color:var(--teal)">${fmt(weekly)}/wk</span></div>
+    ${dtype==='PPD'?`<div class="bk-row"><span class="bk-l">PD weeks (${partWks} × ${(rating*100).toFixed(0)}%)</span><span class="bk-v">${wksUsed.toFixed(1)} weeks</span></div>`:''}
+    <div class="bk-row"><span class="bk-l">Benefit calculation</span><span class="bk-v" style="font-size:11px;max-width:200px;text-align:right">${calcDesc}</span></div>
+    <div class="bk-row"><span class="bk-l">Base settlement value</span><span class="bk-v">${fmtK(totalBase)}</span></div>
+    <div class="bk-row total"><span class="bk-l">C&R settlement est. (incl. future medical)</span><span class="bk-v">${fmtK(withMed)}</span></div>`;
+
+  const v=$('wc-verd');
+  if(dtype==='PTD'){
+    v.className='verdict amber';
+    v.innerHTML=`<strong>This is a serious permanent total disability claim.</strong> The lifetime benefit estimate shown is substantial, but lifetime settlements are routinely contested by insurers. Legal representation is strongly advisable.`;
+  } else if(totalBase>100000){
+    v.className='verdict green';
+    v.innerHTML=`<strong>Significant claim value.</strong> At ${fmtK(totalBase)}, this warrants a free attorney review. Insurers routinely underrate permanent disability — an attorney often increases final settlements 30–50%.`;
+  } else {
+    v.className='verdict amber';
+    v.innerHTML=`<strong>Your claim is worth reviewing.</strong> While insurers handle smaller claims routinely, they still undervalue permanent disability ratings. A free consultation costs nothing and clarifies your options.`;
+  }
+
+  $('wc-result').classList.add('on');
+  $('wc-result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ═══ TOOL 3: OFFER EVALUATOR ═══ */
+function calcOffer(){
+  const med    = +$('oe-med').value||0;
+  const futMed = +$('oe-futmed').value||0;
+  const wages  = +$('oe-wages').value||0;
+  const prop   = +$('oe-prop').value||0;
+  const offer  = +$('oe-offer').value||0;
+  const econDmg = med + futMed;
+
+  // Work backward: what multiplier is their offer implying?
+  const offerPainSuf = offer - wages - prop;
+  const impliedMult  = econDmg > 0 ? offerPainSuf / econDmg : 0;
+
+  // Fair range (2.5×–3.5× for typical injuries)
+  const fairLow  = (econDmg * 2.0) + wages + prop;
+  const fairMid  = (econDmg * 3.0) + wages + prop;
+  const fairHigh = (econDmg * 4.0) + wages + prop;
+
+  $('oe-their').textContent = fmtK(offer);
+  $('oe-fair').textContent  = fmtK(fairMid);
+  $('oe-mult').textContent  = impliedMult > 0 ? impliedMult.toFixed(2)+'×' : '< 1×';
+
+  // Meter: offer as % of fair high
+  const offerPct = Math.min(offer / fairHigh * 100, 100);
+  const fairLoPct = fairLow / fairHigh * 100;
+  const fairHiPct = 100;
+  const bar=$('oe-meter');
+  bar.style.width = offerPct+'%';
+  bar.style.background = offerPct < fairLoPct ? 'var(--red)' : offerPct < 80 ? 'var(--amber)' : 'var(--teal)';
+
+  $('oe-bk').innerHTML=`
+    <div class="bk-row"><span class="bk-l">Your economic damages</span><span class="bk-v">${fmt(econDmg)}</span></div>
+    <div class="bk-row"><span class="bk-l">Lost wages</span><span class="bk-v">${fmt(wages)}</span></div>
+    <div class="bk-row"><span class="bk-l">Property damage</span><span class="bk-v">${fmt(prop)}</span></div>
+    <div class="bk-row"><span class="bk-l">Their offer (total)</span><span class="bk-v">${fmt(offer)}</span></div>
+    <div class="bk-row"><span class="bk-l">Implied pain & suffering</span><span class="bk-v">${fmt(Math.max(offerPainSuf,0))}</span></div>
+    <div class="bk-row"><span class="bk-l">Implied multiplier</span><span class="bk-v">${impliedMult>0?impliedMult.toFixed(2)+'×':'Below 1×'}</span></div>
+    <div class="bk-row"><span class="bk-l">Fair range (2×–4×)</span><span class="bk-v">${fmtK(fairLow)} – ${fmtK(fairHigh)}</span></div>
+    <div class="bk-row total"><span class="bk-l">Gap to fair midpoint</span><span class="bk-v" style="${offer<fairMid?'color:var(--red)':'color:var(--teal)'}"> ${offer<fairMid?'You are '+fmtK(fairMid-offer)+' below fair value':fmtK(offer-fairMid)+' above fair midpoint'}</span></div>`;
+
+  const v=$('oe-verd');
+  if(impliedMult < 1.0 || offer < econDmg + wages + prop){
+    v.className='verdict red';
+    v.innerHTML=`<strong>This offer doesn't even cover your economic damages plus a minimal multiplier.</strong> At a ${impliedMult.toFixed(2)}× implied multiplier, the insurer is treating your pain and suffering as worth almost nothing. This is a lowball offer. Do not accept without an attorney review.`;
+  } else if(impliedMult < 1.8){
+    v.className='verdict red';
+    v.innerHTML=`<strong>Lowball offer.</strong> A ${impliedMult.toFixed(2)}× implied multiplier is below the minimum range for almost any injury. The fair midpoint of ${fmtK(fairMid)} is ${fmtK(fairMid-offer)} more than what they've offered. Counter-offer or consult an attorney.`;
+  } else if(impliedMult < 2.5){
+    v.className='verdict amber';
+    v.innerHTML=`<strong>Below fair value.</strong> At ${impliedMult.toFixed(2)}×, this is below the typical 2.5×–3.5× range for moderate injuries. You have room to negotiate — counter at ${fmtK(fairMid)} and see how they respond. An attorney consultation will help you decide how hard to push.`;
+  } else if(impliedMult < 4.0){
+    v.className='verdict green';
+    v.innerHTML=`<strong>Within fair range.</strong> A ${impliedMult.toFixed(2)}× multiplier falls in the typical 2.5×–4× range. Depending on your injury severity, this may be a reasonable offer — or it may still be below what you could recover with representation. Compare to the severity range in our reference table.`;
+  } else {
+    v.className='verdict green';
+    v.innerHTML=`<strong>Strong offer.</strong> A ${impliedMult.toFixed(2)}× multiplier is above average. If your injury severity warrants it, this may be fair or even generous. Still worth a free attorney review for any offer above $100,000.`;
+  }
+
+  $('oe-result').classList.add('on');
+  $('oe-result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+
+<!--
+═══════════════════════════════════════════════
+GEO + DEPLOYMENT CHECKLIST (remove before launch)
+═══════════════════════════════════════════════
+
+1. /llms.txt at root:
+   # knowyourclaim.io
+   ## Tools
+   - / : Personal injury settlement calculator using multiplier method
+     (1.5x–6x), workers comp calculator with 2026 state-specific rates,
+     and settlement offer evaluator. Updated January 2026.
+     Data: CA DWC, NY WCB, FindLaw, VictimsLawyer.com.
+
+2. /robots.txt
+   User-agent: GPTBot
+   Allow: /
+   User-agent: PerplexityBot
+   Allow: /
+   User-agent: ClaudeBot
+   Allow: /
+   Sitemap: https://knowyourclaim.io/sitemap.xml
+
+3. Replace href="#" CTAs with affiliate links:
+   - LegalMatch: legalMatch.com/affiliate
+   - Martindale-Nolo: $50-120/lead
+   - JustAnswer Legal: $25-60/lead
+   - RightCounsel: $80-180/lead
+
+4. Reddit launch:
+   r/personalinjury: "Built a tool that reverse-engineers the multiplier
+   insurance adjusters are using in your offer"
+   r/legaladvice: "Free calculator showing what your injury claim is
+   worth using the Colossus multiplier method"
+
+5. Monitor GEO citations in:
+   ChatGPT: "how much is my personal injury case worth"
+   Perplexity: "personal injury settlement calculator 2026"
+   Claude: "what is a fair pain and suffering settlement"
+═══════════════════════════════════════════════
+-->
+</body>
+</html>
